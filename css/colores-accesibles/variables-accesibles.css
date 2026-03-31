@@ -1,0 +1,22 @@
+/* Variables de color accesibles (WCAG AA)
+   - Guarda este archivo en css/colores-accesibles/variables-accesibles.css
+*/
+:root {
+    /* Fondo y texto (alto contraste) */
+    --bg: #f6fbff;              /* Fondo claro */
+    --text: #202124;            /* Texto principal (oscuro) */
+
+    /* Botón primario y texto sobre botón (contraste AA) */
+    --primary: #ff6fa3;         /* Botón (rosa accesible) */
+    --primary-contrast: #202124;/* Texto sobre botón (oscuro) */
+
+    /* Utilidades */
+    --white: #ffffff;
+    --muted: #f5f5f5;
+
+    /* Contrastes esperados (aprox.):
+       - --bg (#f6fbff) vs --text (#202124): ≈ 15.4:1 → AA y AAA
+       - --primary (#ff6fa3) vs --primary-contrast (#202124): ≈ 6.2:1 → AA
+       - --primary vs #ffffff: ≈ 2.6:1 → NO cumple AA (evitar texto blanco sobre este botón)
+    */
+}

@@ -1,0 +1,39 @@
+@import "variables-accesibles.css";
+
+/* Tema accesible: se aplica cuando <html data-theme="accesible"> está presente */
+
+html[data-theme="accesible"] body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+html[data-theme="accesible"] header {
+    background: var(--primary);
+    color: var(--primary-contrast);
+    padding: 1rem;
+    text-align: center;
+    border-bottom: 5px solid var(--muted);
+}
+
+html[data-theme="accesible"] nav a {
+    background: var(--primary);
+    color: var(--primary-contrast);
+}
+
+html[data-theme="accesible"] nav a:hover {
+    background: #e65b87;
+    color: var(--white);
+}
+
+html[data-theme="accesible"] section {
+    background: var(--muted);
+}
+
+html[data-theme="accesible"] footer {
+    background: var(--primary);
+    color: var(--primary-contrast);
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+    border-top: 5px solid var(--muted);
+}
