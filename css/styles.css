@@ -6,13 +6,18 @@
     --blanco: #ffffff;
     --gris-suave: #f7f9fc;
     --card-bg: #ffffff;
+    /* Compatibilidad: nombres usados en el CSS y tonos lila/amarillo auxiliares */
+    --amarillo-pastel: var(--amarillo-estrella);
+    --lila-suave: #cbb3e6;
 }
 
 /* Estilos generales */
 /* COLOCA AQUÍ EL LINK DE LA IMAGEN DE FONDO */
 body {
     font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
-    background: linear-gradient(180deg, var(--azul-cielo) 0%, #fefefe 100%);
+    /* Fallback para navegadores que no soporten variables */
+    background: -webkit-linear-gradient(top, var(--azul-cielo, #B3E5FC) 0%, #fefefe 100%);
+    background: linear-gradient(180deg, var(--azul-cielo, #B3E5FC) 0%, #fefefe 100%);
     color: #222;
     margin: 0;
     padding: 0;
@@ -33,6 +38,7 @@ header h1 {
 }
 
 .header-inner{
+    display:-webkit-flex;
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -44,6 +50,8 @@ header h1 {
 }
 .tagline{margin:0;font-size:0.9rem;opacity:0.95}
 .header-actions .btn{padding:0.5rem 0.9rem;border-radius:999px;border:none;background:var(--blanco);color:#222;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.08)}
+/* Añadir prefijo para box-shadow en navegadores antiguos WebKit */
+.header-actions .btn{ -webkit-box-shadow:0 4px 10px rgba(0,0,0,0.08)}
 
 /* Navegación */
 nav ul {
@@ -61,6 +69,7 @@ nav a {
     color: #333;
     padding: 0.5rem 1rem;
     border-radius: 10px;
+    -webkit-transition: background 0.3s;
     transition: background 0.3s;
 }
 
@@ -77,9 +86,11 @@ nav a:hover {
 }
 .content{background:transparent;padding:0}
 .content section{background:var(--card-bg);padding:1.25rem;border-radius:16px;margin-bottom:1rem;box-shadow:0 6px 18px rgba(20,20,20,0.05)}
+.content section{ -webkit-box-shadow:0 6px 18px rgba(20,20,20,0.05)}
 .content h2{margin-top:0}
 
 .infobox{background:linear-gradient(180deg,var(--card-bg),#fff);padding:1rem;border-radius:16px;box-shadow:0 12px 30px rgba(20,20,20,0.06);display:flex;flex-direction:column;align-items:center;gap:0.75rem}
+.infobox{ -webkit-box-shadow:0 12px 30px rgba(20,20,20,0.06)}
 .infobox-media img{width:100%;height:auto;border-radius:12px;object-fit:cover}
 .infobox-title{margin:0;padding:0;font-size:1.4rem}
 .infobox-list{list-style:none;padding:0;margin:0;width:100%}
